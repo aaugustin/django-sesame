@@ -140,6 +140,11 @@ class TestMiddleware(CreateUserMixin, TestCase):
         )
         self.assertUserLoggedIn(response, redirect_url=None)
 
+    def test_token_with_leading_slashes_in_path(self):
+        # The test client needs four slashes to request //example.com/.
+        response = self.client.get("////example.com/", get_parameters(self.user))
+        self.assertUserLoggedIn(response, redirect_url="/%2Fexample.com/")
+
 
 @override_settings(
     MIDDLEWARE=[

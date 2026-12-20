@@ -3,6 +3,7 @@ from urllib.parse import urlencode
 from django.contrib.auth import login
 from django.contrib.auth.models import AnonymousUser
 from django.shortcuts import redirect
+from django.utils.http import escape_leading_slashes
 
 from . import settings
 from .utils import get_user
@@ -111,7 +112,8 @@ class AuthenticationMiddleware:
         """
         params = request.GET.copy()
         params.pop(settings.TOKEN_NAME)
-        url = request.path
+        # Prevent //example.com/ from being treated as a host by the browser.
+        url = escape_leading_slashes(request.path)
         if params:
             url += "?" + urlencode(params)
         return redirect(url)

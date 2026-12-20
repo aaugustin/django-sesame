@@ -1,5 +1,3 @@
-from urllib.parse import urlencode
-
 from django.contrib.auth import login
 from django.contrib.auth.models import AnonymousUser
 from django.shortcuts import redirect
@@ -113,5 +111,5 @@ class AuthenticationMiddleware:
         params.pop(settings.TOKEN_NAME)
         url = request.path
         if params:
-            url += "?" + urlencode(params)
+            url += "?" + params.urlencode()
         return redirect(url)

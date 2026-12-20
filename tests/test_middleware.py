@@ -122,6 +122,12 @@ class TestMiddleware(CreateUserMixin, TestCase):
         response = self.client.get("/foo", params)
         self.assertUserLoggedIn(response, redirect_url="/foo?bar=42")
 
+    def test_token_with_repeated_params(self):
+        params = get_parameters(self.user)
+        params["bar"] = [42, 43]
+        response = self.client.get("/foo", params)
+        self.assertUserLoggedIn(response, redirect_url="/foo?bar=42&bar=43")
+
     def test_token_in_POST_request(self):
         response = self.client.post("/" + get_query_string(self.user))
         self.assertUserLoggedIn(response, redirect_url=None)
